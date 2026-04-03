@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Click Counter</title>
+    <style>
+        body {
+            font-family: sans-serif;
+            text-align: center;
+            margin-top: 50px;
+        }
+        button {
+            padding: 10px 20px;
+            font-size: 16px;
+            cursor: pointer;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            margin: 5px;
+        }
+        #btnCount {
+            background-color: #007bff;
+        }
+        #btnCount:hover {
+            background-color: #0056b3;
+        }
+        #btnReset {
+            background-color: #dc3545;
+        }
+        #btnReset:hover {
+            background-color: #c82333;
+        }
+        #btnClear {
+            background-color: #343a40;
+        }
+        #btnClear:hover {
+            background-color: #23272b;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Click Counter</h1>
+    <p>Your total clicks: <strong id="number">0</strong></p>
+    
+    <button id="btnCount">Add</button>
+    <button id="btnReset">Delete</button>
+    <button id="btnClear">Clear All</button>
+
+    <script>
+        const txtNumber = document.getElementById('number');
+        const btnCount = document.getElementById('btnCount');
+        const btnReset = document.getElementById('btnReset');
+        const btnClear = document.getElementById('btnClear');
+
+        let clickTotal = localStorage.getItem('savedClicks');
+
+        if (clickTotal === null) {
+            clickTotal = 0;
+        } else {
+            clickTotal = parseInt(clickTotal);
+        }
+
+        txtNumber.textContent = clickTotal;
+
+        btnCount.addEventListener('click', function() {
+            clickTotal += 1;
+            txtNumber.textContent = clickTotal;
+            localStorage.setItem('savedClicks', clickTotal);
+        });
+
+        btnReset.addEventListener('click', function() {
+            clickTotal = 0;
+            txtNumber.textContent = clickTotal;
+            localStorage.removeItem('savedClicks');
+        });
+
+        btnClear.addEventListener('click', function() {
+            clickTotal = 0;
+            txtNumber.textContent = clickTotal;
+            localStorage.clear();
+        });
+    </script>
+
+</body>
+</html>
